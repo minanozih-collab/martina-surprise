@@ -202,6 +202,7 @@
       <section class="section">
         <h2>أغنيتنا ❤️</h2>
         <audio id="song" class="song-player" src="song.mp3?v=202612210927" preload="auto" controls></audio>
+        <audio id="song-2" class="song-player" src="song-2.mp3?v=202612210938" preload="auto" controls></audio>
         <div id="song-status" role="status" aria-live="polite"></div>
       </section>
 
@@ -259,6 +260,11 @@
       song.play().catch(() => {
         document.getElementById('song-status').textContent = 'اضغط زر التشغيل علشان تسمع الأغنية ❤️';
       });
+      song.addEventListener('ended', () => {
+        document.getElementById('song-2').play().catch(() => {
+          document.getElementById('song-status').textContent = 'اضغط زر تشغيل الأغنية التانية ❤️';
+        });
+      }, { once: true });
 
       document.getElementById('content').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
