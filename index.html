@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#160d1c">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>مفاجأة لمارتينا ❤️</title>
+  <style>
+    :root {
+      --gold: #f5cf82;
+      --pink: #ffb6c9;
+      --cream: #fff5e9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      background: radial-gradient(ellipse at top, #49213d 0, #211226 42%, #100b16 100%);
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      background-image:
+        radial-gradient(#fff9 1px, transparent 1.5px),
+        radial-gradient(#f5cf8266 1px, transparent 1.5px);
+      background-size: 58px 58px, 91px 91px;
+      background-position: 0 0, 23px 37px;
+      opacity: .28;
+    }
+
+    .wrap {
+      position: relative;
+      width: min(900px, 92%);
+      margin: auto;
+      padding: 28px 0 60px;
+    }
+
+    .hero, .section {
+      border: 1px solid #f5cf824d;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ffffff12, #ffffff05);
+      box-shadow: 0 20px 70px #0006;
+    }
+
+    .hero {
+      padding: 36px 18px 28px;
+      text-align: center;
+    }
+
+    .kicker {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    h1 {
+      margin: 12px 0;
+      color: var(--gold);
+      font-size: clamp(34px, 8vw, 58px);
+      text-shadow: 0 4px 25px #f5cf8244;
+    }
+
+    .hero p {
+      margin: 8px 0;
+      color: #fbe8e7;
+      line-height: 1.9;
+    }
+
+    input {
+      width: min(300px, 100%);
+      padding: 14px 16px;
+      border: 1px solid #f5cf8277;
+      border-radius: 14px;
+      outline: none;
+      color: white;
+      background: #160d1c;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    button {
+      padding: 13px 25px;
+      border: 0;
+      border-radius: 14px;
+      color: #321628;
+      background: linear-gradient(120deg, #f5cf82, #d88b9f);
+      box-shadow: 0 8px 24px #0004;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    button:hover { filter: brightness(1.08); }
+    button:disabled { cursor: default; }
+
+    #error {
+      min-height: 24px;
+      color: var(--pink);
+      font-size: 14px;
+    }
+
+    #content { display: none; }
+
+    .section {
+      margin: 28px 0;
+      padding: 24px 20px;
+      border-radius: 24px;
+      background: #ffffff0b;
+      box-shadow: 0 14px 45px #0003;
+    }
+
+    .section h2 {
+      margin: 0 0 20px;
+      color: var(--gold);
+      text-align: center;
+      font-size: 25px;
+    }
+
+    .message {
+      font-size: 18px;
+      line-height: 2.1;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 18px;
+    }
+
+    .photo-card {
+      padding: 10px;
+      border: 1px solid #f5cf8244;
+      border-radius: 20px;
+      background: #fff1;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      border-radius: 14px;
+      background: #100b16;
+      object-fit: contain;
+    }
+
+    .end {
+      margin-top: 18px;
+      color: var(--gold);
+      text-align: center;
+      font-size: 20px;
+      line-height: 2;
+    }
+
+    .heart {
+      margin-top: 18px;
+      letter-spacing: 8px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    .song-player {
+      display: block;
+      width: 100%;
+      height: 54px;
+    }
+
+    footer {
+      margin-top: 26px;
+      color: #d7b9c8;
+      text-align: center;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">A LITTLE SURPRISE</div>
+      <h1>Happy Christmas, Martina ❤️</h1>
+      <p>في مفاجأة صغيرة مستنياكي…</p>
+      <input id="password" type="password" placeholder="كلمة السر" autocomplete="off" aria-label="كلمة السر">
+      <div style="margin-top:14px">
+        <button id="unlock" type="button">افتح المفاجأة ❤️</button>
+      </div>
+      <div id="error" role="status" aria-live="polite"></div>
+    </section>
+
+    <div id="content">
+      <section class="section">
+        <h2>أغنيتنا ❤️</h2>
+        <audio id="song" class="song-player" src="song.mp3?v=20261221" preload="auto" controls></audio>
+        <div id="song-status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="section">
+        <h2>بصي يا تينا ❤️</h2>
+        <div class="message">عمري ما اعتبرتك أختي، دايمًا بعتبرك بنتي بجد. حقيقي مش بحب قدك، يمكن بس علشان مش بعرف أعبر عن اللي جوايا، فممكن تحسي إني مش بحبك، لكن يعلم ربنا باللي جوايا ناحيتك.
+
+حبيت أقولك كل سنة وإنتِ طيبة ووسطينا، وأشوفك مبسوطة وهبلة على طول ❤️</div>
+      </section>
+
+      <section class="section">
+        <h2>٨ صور لذكريات حلوة ❤️</h2>
+        <div class="photos">
+          <article class="photo-card"><img src="assets/photo-01.jpg" alt="صورة ذكرى مع تينا" loading="lazy"></article>
+          <article class="photo-card"><img src="assets/photo-02.jpg" alt="صورة ذكرى مع تينا" loading="lazy"></article>
+          <article class="photo-card"><img src="assets/photo-03.jpg" alt="صورة ذكرى مع تينا" loading="lazy"></article>
+          <article class="photo-card"><img src="assets/photo-04.jpg" alt="صورة ذكرى مع تينا" loading="lazy"></article>
+          <article class="photo-card"><img src="assets/photo-05.jpg" alt="صورة ذكرى مع تينا" loading="lazy"></article>
+          <article class="photo-card"><img src="assets/photo-06.jpg" alt="صورة ذكرى مع تينا" loading="lazy"></article>
+          <article class="photo-card"><img src="assets/photo-07.jpg" alt="صورة ذكرى مع تينا" loading="lazy"></article>
+          <article class="photo-card"><img src="assets/photo-08.jpg" alt="صورة ذكرى مع تينا" loading="lazy"></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>وأخيرًا</h2>
+        <div class="message">بما إن فاضل كام يوم والسنة تخلص، حابب برضه أشكرك على كل حاجة حلوة عملتيها معايا.
+
+ومتزعليش مني لو ضايقتك أو زعلتك، ببقى خايف عليكي وإنتِ دماغك جزمة ❤️</div>
+        <div class="heart">♥ ♥ ♥</div>
+      </section>
+    </div>
+
+    <footer>Made with love by Mina ❤️</footer>
+  </main>
+
+  <script>
+    const input = document.getElementById('password');
+    const button = document.getElementById('unlock');
+    const error = document.getElementById('error');
+
+    const unlock = () => {
+      if (input.value.trim() !== 'Martina') {
+        error.textContent = 'كلمة السر مش صحيحة، جربي تاني ❤️';
+        return;
+      }
+
+      document.getElementById('content').style.display = 'block';
+      error.textContent = '';
+      button.textContent = 'اتفتحت المفاجأة ❤️';
+      input.disabled = true;
+      button.disabled = true;
+
+      const song = document.getElementById('song');
+      song.play().catch(() => {
+        document.getElementById('song-status').textContent = 'اضغط زر التشغيل علشان تسمع الأغنية ❤️';
+      });
+
+      document.getElementById('content').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    button.addEventListener('click', unlock);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter') unlock();
+    });
+  </script>
+</body>
+</html>
